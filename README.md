@@ -70,6 +70,27 @@ python rl_melody.py train --resume runs/psi_seed42/last.pt \
   --output-dir runs/psi_seed42 --total-events 200000 --device auto
 ```
 
+## Bach soprano and bass prior
+
+The supervised Bach prior predicts a joint soprano and bass action at each
+sixteenth-note step. [The trained checkpoint](checkpoints/bach_prior_seed42.pt)
+comes from seed 42, epoch 64, selected by validation joint negative log
+likelihood. The checkpoint can be loaded directly on CPU or CUDA.
+
+```python
+from bach_prior import load_prior
+
+model = load_prior("checkpoints/bach_prior_seed42.pt", device="cpu")
+```
+
+To retrain, supply the prepared `bach_openscore_two_voice.zip` archive.
+The trainer reads the Bach soprano and bass splits from the archive.
+
+```bash
+python train_bach_prior.py --archive /path/to/bach_openscore_two_voice.zip \
+  --output-dir runs/bach_prior_seed42 --device auto
+```
+
 ## Architecture
 
 All three RL networks share one architecture:
