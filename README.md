@@ -83,13 +83,24 @@ from bach_prior import load_prior
 model = load_prior("checkpoints/bach_prior_seed42.pt", device="cpu")
 ```
 
-To retrain, supply the prepared `bach_openscore_two_voice.zip` archive.
-The trainer reads the Bach soprano and bass splits from the archive.
+To retrain, run this from the repository root. The trainer reads the Bach
+soprano and bass splits from the bundled archive.
 
 ```bash
-python train_bach_prior.py --archive /path/to/bach_openscore_two_voice.zip \
-  --output-dir runs/bach_prior_seed42 --device auto
+python train_bach_prior.py --output-dir runs/bach_prior_seed42 --device auto
 ```
+
+## Bach and OpenScore dataset
+
+The [two-voice dataset archive](bach_openscore/bach_openscore_two_voice.zip)
+contains 530 Bach soprano–bass sequences and 7,580 OpenScore string quartet
+violin I–cello sequences, with train, validation, and test splits. It also
+includes the original MusicXML sources, preprocessing code, and validation
+records.
+
+See the [dataset README](bach_openscore/README.md) for loading instructions
+and the [cleaning report](bach_openscore/DATA_REPORT.md) for split counts and
+source provenance.
 
 ## Architecture
 
