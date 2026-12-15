@@ -1,0 +1,530 @@
+{
+  "windows": 172,
+  "splits": [
+    "train",
+    "valid"
+  ],
+  "samples_per_window": 4,
+  "generated_frames": 128,
+  "reward_config": {
+    "steps_per_bar": 16,
+    "steps_per_quarter": 4,
+    "key_penalty": -1.0,
+    "tonic_bonus": 3.0,
+    "repetition_penalty": -100.0,
+    "autocorrelation_weight": 3.0,
+    "autocorrelation_threshold": 0.15,
+    "motif_bonus": 3.0,
+    "motif_complexity": 0.3,
+    "repeated_motif_bonus": 0.0,
+    "interval_scale": 5.0,
+    "semitone_bonus": 0.08,
+    "minor_third_bonus": 0.09,
+    "leap_bonus": 5.0,
+    "double_leap_penalty": -5.0,
+    "leap_return_wait_beats": 6,
+    "extrema_bonus": 3.0,
+    "contour_window": 8,
+    "flat_range": 4.0,
+    "flat_weight": 3.0,
+    "fluctuation_max": 3.0,
+    "fluctuation_weight": 2.0,
+    "consonance_weight": 2.0,
+    "held_weight": 0.25,
+    "parallel_penalty": -5.0,
+    "crossing_penalty": -3.0,
+    "spacing_penalty": -1.0,
+    "max_spacing": 24,
+    "autocorrelation_at_end": 1,
+    "motif_per_bar": 1,
+    "motif_distinct_cap": 4,
+    "contour_per_bar": 1,
+    "consonance_per_frame": 1,
+    "hold_bonus_frames": 4,
+    "bar_repeat_penalty": -100.0,
+    "max_bar_uses": 2,
+    "rhythm_window": 8,
+    "rhythm_penalty": -3.0,
+    "lockstep_weight": 40.0,
+    "lockstep_cap": 0.65,
+    "lead_weight": 0.0,
+    "ngram_length": 4,
+    "ngram_free_uses": 2,
+    "ngram_penalty": -10.0,
+    "max_leap_bonuses": 2
+  },
+  "headline": {
+    "music_reward": {
+      "bach": 214.87448090687639,
+      "prior": 184.76450758030168
+    },
+    "soprano_note_density": {
+      "bach": 0.24176356589147285,
+      "prior": 0.2339005975452196
+    },
+    "bass_note_density": {
+      "bach": 0.2951792635658915,
+      "prior": 0.2894763404392765
+    },
+    "lockstep_fraction": {
+      "bach": 0.6271309715276625,
+      "prior": 0.6443601634299966
+    },
+    "soprano_flat_rhythm_bars": {
+      "bach": 0.6104651162790697,
+      "prior": 0.623546511627907
+    },
+    "bass_flat_rhythm_bars": {
+      "bach": 0.6569767441860465,
+      "prior": 0.4171511627906977
+    },
+    "soprano_bar_repeats": {
+      "bach": 0.023255813953488372,
+      "prior": 0.03924418604651163
+    },
+    "bass_bar_repeats": {
+      "bach": 0.0,
+      "prior": 0.03488372093023256
+    },
+    "bass_busier_bar_fraction": {
+      "bach": 0.5181686046511628,
+      "prior": 0.5574127906976745
+    },
+    "soprano_ngram_repeat_fraction": {
+      "bach": 0.01650315618787019,
+      "prior": 0.0023255145762625527
+    },
+    "bass_ngram_repeat_fraction": {
+      "bach": 0.0023123735993043734,
+      "prior": 0.00023803622206557544
+    },
+    "reward_soprano_ngram": {
+      "bach": -5.465116279069767,
+      "prior": -0.6831395348837209
+    },
+    "reward_bass_ngram": {
+      "bach": -0.9883720930232558,
+      "prior": -0.10174418604651163
+    },
+    "reward_bass_leap": {
+      "bach": 1.0174418604651163,
+      "prior": 1.4825581395348837
+    },
+    "consonant_attack_fraction": {
+      "bach": 0.7948640262157988,
+      "prior": 0.7894449460508257
+    },
+    "dissonant_attack_fraction": {
+      "bach": 0.14072543266882648,
+      "prior": 0.14646257266529264
+    },
+    "parallels": {
+      "bach": 0.011627906976744186,
+      "prior": 0.6409883720930233
+    },
+    "crossing_fraction": {
+      "bach": 0.0,
+      "prior": 0.00011355377906976744
+    },
+    "wide_spacing_fraction": {
+      "bach": 0.14675690406976744,
+      "prior": 0.1403751816860465
+    },
+    "soprano_out_of_key_fraction": {
+      "bach": 0.023248704615295487,
+      "prior": 0.10941628285576982
+    },
+    "bass_out_of_key_fraction": {
+      "bach": 0.06864634855591374,
+      "prior": 0.14385198115177147
+    },
+    "soprano_repetition_rate": {
+      "bach": 0.0,
+      "prior": 0.0
+    },
+    "bass_repetition_rate": {
+      "bach": 0.0,
+      "prior": 0.0
+    },
+    "soprano_unique_pitches": {
+      "bach": 7.819767441860465,
+      "prior": 9.734011627906977
+    },
+    "bass_unique_pitches": {
+      "bach": 12.534883720930232,
+      "prior": 13.668604651162791
+    },
+    "both_sounding_fraction": {
+      "bach": 0.9809229651162791,
+      "prior": 0.9802643531976745
+    }
+  },
+  "components": [
+    {
+      "component": "soprano_key",
+      "bach": -0.7383720930232558,
+      "prior": -3.6598837209302326,
+      "bach_minus_prior": 2.921511627906977,
+      "prior_abs_share": 0.012897579540243799
+    },
+    {
+      "component": "soprano_tonic",
+      "bach": 7.255813953488372,
+      "prior": 5.712209302325581,
+      "bach_minus_prior": 1.5436046511627906,
+      "prior_abs_share": 0.020130058615233568
+    },
+    {
+      "component": "soprano_repetition",
+      "bach": 0.0,
+      "prior": 0.0,
+      "bach_minus_prior": 0.0,
+      "prior_abs_share": 0.0
+    },
+    {
+      "component": "soprano_autocorrelation",
+      "bach": -3.273025577584033,
+      "prior": -3.3732628362679695,
+      "bach_minus_prior": 0.1002372586839364,
+      "prior_abs_share": 0.011887515849781254
+    },
+    {
+      "component": "soprano_motif",
+      "bach": 16.351744186046513,
+      "prior": 16.101017441860463,
+      "bach_minus_prior": 0.2507267441860499,
+      "prior_abs_share": 0.05674064231812973
+    },
+    {
+      "component": "soprano_repeated_motif",
+      "bach": 0.0,
+      "prior": 0.0,
+      "bach_minus_prior": 0.0,
+      "prior_abs_share": 0.0
+    },
+    {
+      "component": "soprano_interval",
+      "bach": 71.11482558139535,
+      "prior": 61.86155523255813,
+      "bach_minus_prior": 9.25327034883722,
+      "prior_abs_share": 0.21800264432781222
+    },
+    {
+      "component": "soprano_leap",
+      "bach": 1.0465116279069768,
+      "prior": 1.25,
+      "bach_minus_prior": -0.20348837209302317,
+      "prior_abs_share": 0.005583146028143662
+    },
+    {
+      "component": "soprano_extrema",
+      "bach": 2.546511627906977,
+      "prior": 3.501453488372093,
+      "bach_minus_prior": -0.9549418604651163,
+      "prior_abs_share": 0.012339264937429432
+    },
+    {
+      "component": "soprano_flat",
+      "bach": -0.38372093023255816,
+      "prior": -0.5690406976744186,
+      "bach_minus_prior": 0.1853197674418604,
+      "prior_abs_share": 0.0020053226330442597
+    },
+    {
+      "component": "soprano_fluctuation",
+      "bach": 10.29989088180698,
+      "prior": 11.00693692237295,
+      "bach_minus_prior": -0.7070460405659684,
+      "prior_abs_share": 0.03878889475064216
+    },
+    {
+      "component": "soprano_bar_repetition",
+      "bach": -2.3255813953488373,
+      "prior": -3.9244186046511627,
+      "bach_minus_prior": 1.5988372093023253,
+      "prior_abs_share": 0.013829811262374207
+    },
+    {
+      "component": "soprano_rhythm",
+      "bach": -1.8313953488372092,
+      "prior": -1.870639534883721,
+      "bach_minus_prior": 0.03924418604651181,
+      "prior_abs_share": 0.00659221003506504
+    },
+    {
+      "component": "soprano_ngram",
+      "bach": -5.465116279069767,
+      "prior": -0.6831395348837209,
+      "bach_minus_prior": -4.781976744186046,
+      "prior_abs_share": 0.0024074115901169917
+    },
+    {
+      "component": "bass_key",
+      "bach": -2.5697674418604652,
+      "prior": -5.707848837209302,
+      "bach_minus_prior": 3.138081395348837,
+      "prior_abs_share": 0.020114692158275375
+    },
+    {
+      "component": "bass_tonic",
+      "bach": 7.796511627906977,
+      "prior": 5.284883720930233,
+      "bach_minus_prior": 2.511627906976744,
+      "prior_abs_share": 0.0186241458333306
+    },
+    {
+      "component": "bass_repetition",
+      "bach": 0.0,
+      "prior": 0.0,
+      "bach_minus_prior": 0.0,
+      "prior_abs_share": 0.0
+    },
+    {
+      "component": "bass_autocorrelation",
+      "bach": -2.5832638809970336,
+      "prior": -2.397276163339589,
+      "bach_minus_prior": -0.18598771765744448,
+      "prior_abs_share": 0.008448098998277502
+    },
+    {
+      "component": "bass_motif",
+      "bach": 22.655232558139538,
+      "prior": 21.87688953488372,
+      "bach_minus_prior": 0.7783430232558182,
+      "prior_abs_share": 0.07709505120495293
+    },
+    {
+      "component": "bass_repeated_motif",
+      "bach": 0.0,
+      "prior": 0.0,
+      "bach_minus_prior": 0.0,
+      "prior_abs_share": 0.0
+    },
+    {
+      "component": "bass_interval",
+      "bach": 72.96511627906976,
+      "prior": 61.30283430232557,
+      "bach_minus_prior": 11.66228197674419,
+      "prior_abs_share": 0.21603368897623568
+    },
+    {
+      "component": "bass_leap",
+      "bach": 1.0174418604651163,
+      "prior": 1.4825581395348837,
+      "bach_minus_prior": -0.4651162790697674,
+      "prior_abs_share": 0.01726165331637077
+    },
+    {
+      "component": "bass_extrema",
+      "bach": 3.383720930232558,
+      "prior": 3.9767441860465116,
+      "bach_minus_prior": -0.5930232558139537,
+      "prior_abs_share": 0.01401420874587253
+    },
+    {
+      "component": "bass_flat",
+      "bach": -0.00872093023255814,
+      "prior": -0.06758720930232558,
+      "bach_minus_prior": 0.058866279069767435,
+      "prior_abs_share": 0.00023818008285200022
+    },
+    {
+      "component": "bass_fluctuation",
+      "bach": 13.940757031013655,
+      "prior": 14.282024739097778,
+      "bach_minus_prior": -0.3412677080841231,
+      "prior_abs_share": 0.05033043782643025
+    },
+    {
+      "component": "bass_bar_repetition",
+      "bach": 0.0,
+      "prior": -3.488372093023256,
+      "bach_minus_prior": 3.488372093023256,
+      "prior_abs_share": 0.012293165566554852
+    },
+    {
+      "component": "bass_rhythm",
+      "bach": -1.9709302325581395,
+      "prior": -1.251453488372093,
+      "bach_minus_prior": -0.7194767441860466,
+      "prior_abs_share": 0.004410173147001552
+    },
+    {
+      "component": "bass_ngram",
+      "bach": -0.9883720930232558,
+      "prior": -0.10174418604651163,
+      "bach_minus_prior": -0.8866279069767442,
+      "prior_abs_share": 0.00035855066235784984
+    },
+    {
+      "component": "consonance",
+      "bach": 26.468895348837197,
+      "prior": 24.63808139534883,
+      "bach_minus_prior": 1.8308139534883665,
+      "prior_abs_share": 0.08761953757561966
+    },
+    {
+      "component": "parallel",
+      "bach": -0.05813953488372093,
+      "prior": -3.2049418604651163,
+      "bach_minus_prior": 3.1468023255813953,
+      "prior_abs_share": 0.011294345864272269
+    },
+    {
+      "component": "crossing",
+      "bach": 0.0,
+      "prior": -0.023982558139534885,
+      "bach_minus_prior": 0.023982558139534885,
+      "prior_abs_share": 8.45155132700646e-05
+    },
+    {
+      "component": "spacing",
+      "bach": -9.405523255813954,
+      "prior": -8.847020348837209,
+      "bach_minus_prior": -0.5585029069767451,
+      "prior_abs_share": 0.031177260630094888
+    },
+    {
+      "component": "lockstep",
+      "bach": -10.366563593874806,
+      "prior": -8.3420691513289,
+      "bach_minus_prior": -2.0244944425459064,
+      "prior_abs_share": 0.029397792010214953
+    },
+    {
+      "component": "lead",
+      "bach": 0.0,
+      "prior": 0.0,
+      "bach_minus_prior": 0.0,
+      "prior_abs_share": 0.0
+    }
+  ],
+  "bach_beats_prior_mean_fraction": 0.7049418604651163,
+  "key_check": {
+    "pieces": 350,
+    "modes": {
+      "minor": 155,
+      "major": 195
+    },
+    "final_bass_is_estimated_tonic": 270,
+    "final_bass_is_dominant": 33
+  },
+  "synthetic": {
+    "held tonic drone": -1104.5665579051088,
+    "tonic/dominant whole notes": -734.9066398717762,
+    "one bar looped (v2-like)": -1568.6339345442634,
+    "3-note ostinato, rhythm jitter (v3-like)": -469.61243632588474,
+    "soprano neighbour-note oscillation": -894.4775291280513,
+    "sixteenth-note scale runs": -3307.2511334564724
+  },
+  "exploit_check": {
+    "runs/ppo_seed42/comparison": {
+      "baseline": {
+        "music_reward": 187.56598424602885,
+        "soprano_note_density": 0.23268055555555553,
+        "bass_note_density": 0.29007638888888887,
+        "lockstep_fraction": 0.6466982607997702,
+        "soprano_flat_rhythm_bars": 0.705,
+        "bass_flat_rhythm_bars": 0.409,
+        "soprano_bar_repeats": 0.02,
+        "bass_bar_repeats": 0.019,
+        "bass_busier_bar_fraction": 0.562625,
+        "soprano_ngram_repeat_fraction": 0.0022057335540262646,
+        "bass_ngram_repeat_fraction": 0.0005285489192798933,
+        "reward_soprano_ngram": -0.66,
+        "reward_bass_ngram": -0.21,
+        "reward_bass_leap": 1.795,
+        "episodes": 1000
+      },
+      "ppo": {
+        "music_reward": 44.38476757976369,
+        "soprano_note_density": 0.9077777777777778,
+        "bass_note_density": 0.9152847222222221,
+        "lockstep_fraction": 0.95121875,
+        "soprano_flat_rhythm_bars": 7.507,
+        "bass_flat_rhythm_bars": 7.494,
+        "soprano_bar_repeats": 0.0,
+        "bass_bar_repeats": 0.0,
+        "bass_busier_bar_fraction": 0.089625,
+        "soprano_ngram_repeat_fraction": 0.012211866734412326,
+        "bass_ngram_repeat_fraction": 0.005155717262783636,
+        "reward_soprano_ngram": -15.48,
+        "reward_bass_ngram": -6.54,
+        "reward_bass_leap": -4.855,
+        "episodes": 1000
+      }
+    },
+    "runs/ppo_v2_seed42/comparison": {
+      "baseline": {
+        "music_reward": 187.56598424602885,
+        "soprano_note_density": 0.23268055555555553,
+        "bass_note_density": 0.29007638888888887,
+        "lockstep_fraction": 0.6466982607997702,
+        "soprano_flat_rhythm_bars": 0.705,
+        "bass_flat_rhythm_bars": 0.409,
+        "soprano_bar_repeats": 0.02,
+        "bass_bar_repeats": 0.019,
+        "bass_busier_bar_fraction": 0.562625,
+        "soprano_ngram_repeat_fraction": 0.0022057335540262646,
+        "bass_ngram_repeat_fraction": 0.0005285489192798933,
+        "reward_soprano_ngram": -0.66,
+        "reward_bass_ngram": -0.21,
+        "reward_bass_leap": 1.795,
+        "episodes": 1000
+      },
+      "ppo": {
+        "music_reward": -971.6625097500428,
+        "soprano_note_density": 0.2485694444444444,
+        "bass_note_density": 0.25627083333333334,
+        "lockstep_fraction": 0.9951793474230627,
+        "soprano_flat_rhythm_bars": 6.204,
+        "bass_flat_rhythm_bars": 5.986,
+        "soprano_bar_repeats": 4.51,
+        "bass_bar_repeats": 4.481,
+        "bass_busier_bar_fraction": 0.017625,
+        "soprano_ngram_repeat_fraction": 0.47247774521452834,
+        "bass_ngram_repeat_fraction": 0.4627504955974198,
+        "reward_soprano_ngram": -150.43,
+        "reward_bass_ngram": -147.86,
+        "reward_bass_leap": 0.545,
+        "episodes": 1000
+      }
+    },
+    "runs/ppo_v3_seed42/comparison": {
+      "baseline": {
+        "music_reward": 187.56598424602885,
+        "soprano_note_density": 0.23268055555555553,
+        "bass_note_density": 0.29007638888888887,
+        "lockstep_fraction": 0.6466982607997702,
+        "soprano_flat_rhythm_bars": 0.705,
+        "bass_flat_rhythm_bars": 0.409,
+        "soprano_bar_repeats": 0.02,
+        "bass_bar_repeats": 0.019,
+        "bass_busier_bar_fraction": 0.562625,
+        "soprano_ngram_repeat_fraction": 0.0022057335540262646,
+        "bass_ngram_repeat_fraction": 0.0005285489192798933,
+        "reward_soprano_ngram": -0.66,
+        "reward_bass_ngram": -0.21,
+        "reward_bass_leap": 1.795,
+        "episodes": 1000
+      },
+      "ppo": {
+        "music_reward": 175.67493647892337,
+        "soprano_note_density": 0.28691666666666665,
+        "bass_note_density": 0.3255208333333333,
+        "lockstep_fraction": 0.6463010146856295,
+        "soprano_flat_rhythm_bars": 1.157,
+        "bass_flat_rhythm_bars": 0.39,
+        "soprano_bar_repeats": 0.02,
+        "bass_bar_repeats": 0.026,
+        "bass_busier_bar_fraction": 0.521,
+        "soprano_ngram_repeat_fraction": 0.043251749731279064,
+        "bass_ngram_repeat_fraction": 0.16494108760056167,
+        "reward_soprano_ngram": -16.73,
+        "reward_bass_ngram": -69.31,
+        "reward_bass_leap": 6.225,
+        "episodes": 1000
+      }
+    }
+  }
+}

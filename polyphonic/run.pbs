@@ -1,0 +1,45 @@
+#! /bin/bash
+#PBS -N downscaling
+#PBS -o /Datastorage/shivanshi.singh_ug2024/RL/RL-Midterm/polyphonic/logs/out.log
+#PBS -e /Datastorage/shivanshi.singh_ug2024/RL/RL-Midterm/polyphonic/logs/err.log
+#PBS -l ncpus=8
+#PBS -l host=gpu-h100
+
+# Two-voice PPO on the Bach prior. Submit with:  qsub run.pbs
+# Re-submitting resumes from runs/ppo_v4_seed42/last.pt automatically.
+# v4: pitch 4-gram repetition penalty + leap-bonus cap on top of v3's texture rules;
+# KL target 0.2 nats/frame with coefficient floor 0.1. Earlier runs kept for reference:
+# runs/ppo_seed42 (sixteenth-note runs), runs/ppo_v2_seed42 (one-bar loop),
+# runs/ppo_v3_seed42 (3-4-note ostinatos with rhythm jitter).
+# Footprint: one GPU process capped at 15% of GPU memory (~14 GB of an H100 NVL), 8 CPU
+# threads. 256 episodes/iteration with 64-episode minibatches and policy lr 1e-4 (v3:
+# 64 / 16 / 1e-5, whose PPO steps never reached the clip). ~2 s per iteration, so 300
+# iterations (77k episodes) is about 12-15 minutes including evaluations.
+
+set -o pipefail
+
+WORK=/Datastorage/shivanshi.singh_ug2024/RL/RL-Midterm/polyphonic
+LOG_DIR=$WORK/logs
+RUN_DIR=$WORK/runs/ppo_v4_seed42
+mkdir -p "$LOG_DIR"
+
+exec > >(stdbuf -oL tee -a "$LOG_DIR/out.${PBS_JOBID}.log") \
+     2> >(stdbuf -oL tee -a "$LOG_DIR/err.${PBS_JOBID}.log" >&2)
+
+module load /Datastorage/apps/utils/modulefiles/anaconda3-2022.5
+source activate polyphonic   # built by setup_env.sh: Python 3.11, torch 2.5.1+cu121
+export PYTHONNOUSERSITE=1    # ignore packages pip-installed into ~/.local
+
+cd "$WORK"
+export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
+export OMP_NUM_THREADS=8
+export MKL_NUM_THREADS=8
+
+python rl_harmony.py train --device cuda --gpu-memory-fraction 0.15 \
+    --output-dir "$RUN_DIR" --iterations 300
+
+# Paired comparison against the prior on held-out test prompts, once training finished.
+if [ -f "$RUN_DIR/status.json" ] && [ ! -f "$RUN_DIR/comparison/comparison.json" ]; then
+    python rl_harmony.py compare --device cuda --gpu-memory-fraction 0.15 \
+        --checkpoint "$RUN_DIR/best.pt" --output-dir "$RUN_DIR/comparison"
+fi

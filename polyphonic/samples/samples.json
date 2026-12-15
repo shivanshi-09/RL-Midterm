@@ -1,0 +1,468 @@
+[
+ {
+  "sample": 1,
+  "prompt": "bach_bwv101.7_s0000@4",
+  "key": "D minor",
+  "episode": 0,
+  "bach": {
+   "reward": 625.8,
+   "attacks_per_frame": [
+    0.26,
+    0.27
+   ],
+   "notes": [
+    37,
+    39
+   ],
+   "consonant_attacks": 0.89,
+   "out_of_key": [
+    0.0,
+    0.05
+   ]
+  },
+  "prior": {
+   "reward": 495.0,
+   "attacks_per_frame": [
+    0.25,
+    0.32
+   ],
+   "notes": [
+    36,
+    45
+   ],
+   "consonant_attacks": 0.78,
+   "out_of_key": [
+    0.11,
+    0.04
+   ]
+  },
+  "ppo": {
+   "reward": 1742.2,
+   "attacks_per_frame": [
+    1.0,
+    0.97
+   ],
+   "notes": [
+    132,
+    128
+   ],
+   "consonant_attacks": 1.0,
+   "out_of_key": [
+    0.09,
+    0.06
+   ]
+  },
+  "v2_comparison": {
+   "bach": {
+    "reward_v2": 302.3,
+    "attacks_per_frame": [
+     0.26,
+     0.27
+    ],
+    "notes": [
+     37,
+     39
+    ],
+    "distinct_pitches": [
+     11,
+     12
+    ],
+    "consonant_attacks": 0.89,
+    "out_of_key": [
+     0.0,
+     0.05
+    ]
+   },
+   "prior": {
+    "reward_v2": 250.9,
+    "attacks_per_frame": [
+     0.25,
+     0.32
+    ],
+    "notes": [
+     36,
+     45
+    ],
+    "distinct_pitches": [
+     10,
+     11
+    ],
+    "consonant_attacks": 0.78,
+    "out_of_key": [
+     0.11,
+     0.04
+    ]
+   },
+   "ppo_v2": {
+    "reward_v2": 385.2,
+    "attacks_per_frame": [
+     0.25,
+     0.25
+    ],
+    "notes": [
+     36,
+     36
+    ],
+    "distinct_pitches": [
+     3,
+     4
+    ],
+    "consonant_attacks": 1.0,
+    "out_of_key": [
+     0.0,
+     0.22
+    ]
+   }
+  },
+  "v3_comparison": {
+   "bach": {
+    "reward_v3": 269.6,
+    "notes": [
+     33,
+     35
+    ],
+    "distinct_pitches": [
+     11,
+     12
+    ],
+    "lockstep": 0.88,
+    "consonant_attacks": 0.89
+   },
+   "prior": {
+    "reward_v3": 247.3,
+    "notes": [
+     32,
+     41
+    ],
+    "distinct_pitches": [
+     10,
+     11
+    ],
+    "lockstep": 0.52,
+    "consonant_attacks": 0.78
+   },
+   "ppo_v3": {
+    "reward_v3": 347.6,
+    "notes": [
+     39,
+     36
+    ],
+    "distinct_pitches": [
+     4,
+     4
+    ],
+    "lockstep": 0.66,
+    "consonant_attacks": 0.98
+   }
+  },
+  "v4_comparison": {
+   "bach": {
+    "reward_v4": 264.6,
+    "notes": [
+     33,
+     35
+    ],
+    "distinct_pitches": [
+     11,
+     12
+    ],
+    "repeated_4grams": [
+     0.0,
+     0.0
+    ],
+    "lockstep": 0.88,
+    "consonant_attacks": 0.89
+   },
+   "prior": {
+    "reward_v4": 247.3,
+    "notes": [
+     32,
+     41
+    ],
+    "distinct_pitches": [
+     10,
+     11
+    ],
+    "repeated_4grams": [
+     0.0,
+     0.0
+    ],
+    "lockstep": 0.52,
+    "consonant_attacks": 0.78
+   },
+   "ppo_v4": {
+    "reward_v4": 326.2,
+    "notes": [
+     38,
+     36
+    ],
+    "distinct_pitches": [
+     8,
+     9
+    ],
+    "repeated_4grams": [
+     0.0,
+     0.0
+    ],
+    "lockstep": 0.71,
+    "consonant_attacks": 0.9
+   }
+  },
+  "psi_comparison": {
+   "psi": {
+    "reward_v4": 304.6,
+    "notes": [
+     33,
+     40
+    ],
+    "distinct_pitches": [
+     8,
+     8
+    ],
+    "repeated_4grams": [
+     0.061,
+     0.0
+    ],
+    "out_of_key": [
+     0.11,
+     0.02
+    ],
+    "lockstep": 0.69,
+    "consonant_attacks": 0.93
+   }
+  }
+ },
+ {
+  "sample": 2,
+  "prompt": "bach_bwv121.6_s0000@4",
+  "key": "B minor",
+  "episode": 21,
+  "bach": {
+   "reward": 274.0,
+   "attacks_per_frame": [
+    0.23,
+    0.3
+   ],
+   "notes": [
+    34,
+    44
+   ],
+   "consonant_attacks": 0.81,
+   "out_of_key": [
+    0.0,
+    0.05
+   ]
+  },
+  "prior": {
+   "reward": 459.7,
+   "attacks_per_frame": [
+    0.22,
+    0.26
+   ],
+   "notes": [
+    32,
+    38
+   ],
+   "consonant_attacks": 0.75,
+   "out_of_key": [
+    0.19,
+    0.18
+   ]
+  },
+  "ppo": {
+   "reward": 1886.0,
+   "attacks_per_frame": [
+    0.98,
+    0.97
+   ],
+   "notes": [
+    129,
+    129
+   ],
+   "consonant_attacks": 0.99,
+   "out_of_key": [
+    0.1,
+    0.22
+   ]
+  },
+  "v2_comparison": {
+   "bach": {
+    "reward_v2": 190.8,
+    "attacks_per_frame": [
+     0.23,
+     0.3
+    ],
+    "notes": [
+     34,
+     44
+    ],
+    "distinct_pitches": [
+     7,
+     14
+    ],
+    "consonant_attacks": 0.81,
+    "out_of_key": [
+     0.0,
+     0.05
+    ]
+   },
+   "prior": {
+    "reward_v2": 143.5,
+    "attacks_per_frame": [
+     0.22,
+     0.26
+    ],
+    "notes": [
+     32,
+     38
+    ],
+    "distinct_pitches": [
+     8,
+     16
+    ],
+    "consonant_attacks": 0.75,
+    "out_of_key": [
+     0.19,
+     0.18
+    ]
+   },
+   "ppo_v2": {
+    "reward_v2": 364.9,
+    "attacks_per_frame": [
+     0.25,
+     0.25
+    ],
+    "notes": [
+     36,
+     37
+    ],
+    "distinct_pitches": [
+     4,
+     4
+    ],
+    "consonant_attacks": 1.0,
+    "out_of_key": [
+     0.0,
+     0.03
+    ]
+   }
+  },
+  "v3_comparison": {
+   "bach": {
+    "reward_v3": 174.1,
+    "notes": [
+     30,
+     39
+    ],
+    "distinct_pitches": [
+     7,
+     14
+    ],
+    "lockstep": 0.67,
+    "consonant_attacks": 0.81
+   },
+   "prior": {
+    "reward_v3": 149.6,
+    "notes": [
+     28,
+     33
+    ],
+    "distinct_pitches": [
+     8,
+     16
+    ],
+    "lockstep": 0.67,
+    "consonant_attacks": 0.75
+   },
+   "ppo_v3": {
+    "reward_v3": 282.4,
+    "notes": [
+     39,
+     46
+    ],
+    "distinct_pitches": [
+     6,
+     5
+    ],
+    "lockstep": 0.45,
+    "consonant_attacks": 0.94
+   }
+  },
+  "v4_comparison": {
+   "bach": {
+    "reward_v4": 154.1,
+    "notes": [
+     30,
+     39
+    ],
+    "distinct_pitches": [
+     7,
+     14
+    ],
+    "repeated_4grams": [
+     0.067,
+     0.0
+    ],
+    "lockstep": 0.67,
+    "consonant_attacks": 0.81
+   },
+   "prior": {
+    "reward_v4": 149.6,
+    "notes": [
+     28,
+     33
+    ],
+    "distinct_pitches": [
+     8,
+     16
+    ],
+    "repeated_4grams": [
+     0.0,
+     0.0
+    ],
+    "lockstep": 0.67,
+    "consonant_attacks": 0.75
+   },
+   "ppo_v4": {
+    "reward_v4": 225.0,
+    "notes": [
+     35,
+     46
+    ],
+    "distinct_pitches": [
+     8,
+     12
+    ],
+    "repeated_4grams": [
+     0.0,
+     0.0
+    ],
+    "lockstep": 0.45,
+    "consonant_attacks": 0.82
+   }
+  },
+  "psi_comparison": {
+   "psi": {
+    "reward_v4": 240.7,
+    "notes": [
+     35,
+     39
+    ],
+    "distinct_pitches": [
+     6,
+     10
+    ],
+    "repeated_4grams": [
+     0.057,
+     0.0
+    ],
+    "out_of_key": [
+     0.03,
+     0.16
+    ],
+    "lockstep": 0.71,
+    "consonant_attacks": 0.9
+   }
+  }
+ }
+]

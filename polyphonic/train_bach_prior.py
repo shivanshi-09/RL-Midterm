@@ -165,7 +165,7 @@ def train(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path,
-                        default=ROOT / "bach_openscore/bach_openscore_two_voice.zip")
+                        default=ROOT / "bach_openscore_two_voice.zip")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "runs/bach_prior_seed42")
     parser.add_argument("--device", default="auto")
     parser.add_argument("--seed", type=int, default=42)
